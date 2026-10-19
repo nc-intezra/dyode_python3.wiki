@@ -1,5 +1,3 @@
-# Configuration Reference
-
 Both boxes read the **same** `config.yaml`. In v1 it lives in
 `DYODE_v1_full/`; in v2 each side's folder has its own copy, with the same
 contents. The setup wizard writes it for you. This page lists every key.
