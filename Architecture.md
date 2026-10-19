@@ -1,5 +1,3 @@
-# Architecture
-
 DYODE is two programs that never talk to each other directly. The
 **input box** runs `dyode_in.py` and sends. The **output box** runs
 `dyode_out.py` and receives. Both read the **same `config.yaml`**, so each
