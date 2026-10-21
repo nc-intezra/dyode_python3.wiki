@@ -70,6 +70,18 @@ sudo ./install.sh --tuning-only
 sysctl vm.dirty_background_bytes vm.dirty_bytes net.core.rmem_default
 ```
 
+**Verified in the field.** This was tested on the pair that originally
+failed (gigabit diode, LUKS-encrypted receive disk), with each release's fix
+applied:
+
+| File size | Before the fix | With the fix |
+|---|---|---|
+| 500 MB | arrived | arrived |
+| 1.3 GB | failed at ~39 s | arrived intact (1.4.2 settings) |
+| 5 GB | failed | arrived, SHA-256 identical on both ends (1.4.2 settings) |
+| 10 GB | failed | arrived (1.4.3: batch timeout fix) |
+| 20 GB | not tried | arrived, no errors (1.4.3) |
+
 **Diagnose:** run this on the receive box during a test transfer.
 
 ```bash
